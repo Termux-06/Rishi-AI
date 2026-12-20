@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">RISHI AI</string>
+    <string name="tagline_subtitle">Offline Multilingual Personal Agent</string>
+    <string name="notif_channel_reminders_name">RISHI Reminders &amp; Tasks</string>
+    <string name="notif_channel_reminders_desc">Scheduled task triggers, reminders, and call assistance alerts</string>
+    <string name="notif_listener_label">RISHI AI Notification Reader</string>
+    <string name="action_approve">Approve &amp; Run</string>
+    <string name="action_skip">Skip Step</string>
+    <string name="action_retry">Retry</string>
+    <string name="cd_rishi_logo">RISHI AI emblem</string>
+    <string name="cd_voice_orb">Activate voice assistant</string>
+    <string name="cd_send_command">Send instruction to RISHI AI</string>
+    <string name="cd_back">Navigate back</string>
+</resources>

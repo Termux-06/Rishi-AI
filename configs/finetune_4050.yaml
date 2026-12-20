@@ -1,0 +1,63 @@
+# RISHI AI - QLoRA Fine-Tuning Configuration for RTX 4050 Laptop GPU (6 GB VRAM)
+# Notes:
+#   - Requires CUDA-enabled PyTorch + bitsandbytes + peft + accelerate + transformers.
+#   - Direct fine-tuning from a Q4_K_M GGUF file is NOT supported.
+#   - Target HuggingFace base weights (Apache-2.0) are stored under models/agaram-hf-instruct.
+#     Finish downloading model.safetensors (scripts/resume_base_weights.py) before running GPU training.
+#   - On Windows with 16 GB RAM, ensure at least 6 GB free virtual commit memory before starting.
+
+model_name: "rishi_model"
+adapter_name: "rishi_adapter"
+base_model: "models/agaram-hf-instruct"
+base_model_hf_repo: "murai-labs/agaram-2.5b-instruct"
+chat_template_path: "models/agaram-hf-instruct/chat_template.jinja"
+
+train_dataset: "datasets/processed/rishi_train.jsonl"
+val_dataset: "datasets/processed/rishi_val.jsonl"
+test_dataset: "datasets/processed/rishi_test.jsonl"
+output_dir: "checkpoints/rishi_adapter"
+log_file: "logs/rishi_training_log.json"
+
+# Reproducibility & sequence packing
+seed: 42
+sequence_length: 512
+assistant_only_loss: true
+
+# Memory-efficient 6 GB VRAM QLoRA settings
+load_in_4bit: true
+bnb_4bit_quant_type: "nf4"
+bnb_4bit_use_double_quant: true
+compute_dtype: "auto" # Picks bfloat16 on Ampere/Ada (RTX 4050), else float16
+gradient_checkpointing: true
+optim: "paged_adamw_8bit"
+
+batch_size: 1
+gradient_accumulation: 16
+epochs: 3
+learning_rate: 0.00015
+lr_scheduler_type: "cosine"
+warmup_ratio: 0.05
+weight_decay: 0.01
+max_grad_norm: 1.0
+
+logging_steps: 2
+eval_steps: 10
+save_steps: 10
+save_total_limit: 3
+
+# LoRA hyperparameters (LlamaForCausalLM linear projections)
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - "q_proj"
+  - "k_proj"
+  - "v_proj"
+  - "o_proj"
+  - "gate_proj"
+  - "up_proj"
+  - "down_proj"
+
+# Minimum system preflight guards
+min_free_commit_gb: 4.5
+min_free_vram_gb: 4.5

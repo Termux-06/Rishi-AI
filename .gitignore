@@ -1,0 +1,66 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Python environments
+venv/
+.venv/
+env/
+ENV/
+
+# AI model weights and checkpoints
+*.gguf
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.tflite
+*.ckpt
+checkpoints/
+models/*/.cache/
+models/*/blobs/
+models/*/snapshots/
+
+# Android build outputs
+.gradle/
+**/.gradle/
+**/build/
+**/.idea/
+**/.kotlin/
+**/.cxx/
+**/.externalNativeBuild/
+local.properties
+*.apk
+*.aab
+
+# AI Studio generated artifacts
+**/.aistudio/artifacts/
+
+# Node.js
+node_modules/
+dist/
+coverage/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+secrets/
+credentials.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

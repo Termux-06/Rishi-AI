@@ -1,0 +1,40 @@
+# RISHI AI Runtime Configuration (Local-First)
+app:
+  name: "RISHI AI"
+  version: "2.0.0"
+  default_language: "thanglish"
+  default_voice_profile: "female"
+  offline_only: true
+
+llm:
+  backend: "ollama" # ollama | gguf | auto
+  ollama_url: "http://127.0.0.1:11434"
+  ollama_model: "rishi-ai:latest"
+  baseline_ollama_model: "hf.co/murai-labs/agaram-2.5b-gguf:Q4_K_M"
+  gguf_path: "models/agaram-2.5b-instruct-Q4_K_M.gguf"
+  num_ctx: 2048
+  num_gpu: 0 # Safe default when Windows commit memory is tight; set to -1 for full GPU once commit >= 6 GB free
+  temperature: 0.25
+  top_p: 0.85
+  max_tokens: 256
+  timeout_sec: 90
+
+server:
+  host: "0.0.0.0" # Binds for local LAN access from Redmi Note 14 5G; firewall should restrict to Private network
+  port: 8765
+  require_private_ip: true
+  auth_token_env: "RISHI_LOCAL_TOKEN"
+
+memory:
+  db_path: "data/rishi_memory.db"
+  block_sensitive_auto_save: true
+
+security:
+  default_record_call: false
+  require_confirmation_for:
+    - "make_call"
+    - "schedule_call"
+    - "send_whatsapp"
+    - "send_sms"
+    - "send_email"
+    - "memory_delete"

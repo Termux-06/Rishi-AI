@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Permits local LAN HTTP communication to the user's own PC RISHI server.
+         LocalLlmBridge.kt strictly blocks all non-private / cloud hosts in code. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

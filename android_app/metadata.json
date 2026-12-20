@@ -1,0 +1,6 @@
+{
+  "name": "RISHI AI",
+  "description": "Offline-first multilingual personal AI agent for Tamil, English, and Thanglish with native Android task execution and privacy-first local storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
